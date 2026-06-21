@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Student Study System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div id="noticePanel" class="notification"></div>
+
+        <div id="formContent">
+            <div class="login-header">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h1 id="mainTitle">Welcome Back!</h1>
+                <p id="subTitle">Log in to access your AI-Based Student Study System.</p>
+            </div>
+
+            <form id="authForm" onsubmit="handleFormSubmit(event)">
+                <div id="dynamicInputs">
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="email" placeholder="student@university.ac.ke" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-options" id="optionsRow">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a onclick="showForgotPassword()" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-login" id="actionBtn">
+                    <span id="btnText">Sign In</span>
+                    <i class="fa-solid fa-arrow-right" id="btnIcon"></i>
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>Optimizing your learning journey</span>
+            </div>
+
+            <div class="login-footer" id="footerContainer">
+                <p id="footerText">New to the AI Assistant? <a onclick="showSignUp()">Create an account</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const notice = document.getElementById('noticePanel');
+        const dynamicInputs = document.getElementById('dynamicInputs');
+        const optionsRow = document.getElementById('optionsRow');
+        const footerContainer = document.getElementById('footerContainer');
+        const mainTitle = document.getElementById('mainTitle');
+        const subTitle = document.getElementById('subTitle');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+
+        let currentView = 'login';
+
+        function showNotification(message) {
+            notice.innerText = message;
+            notice.style.display = 'block';
+            setTimeout(() => { notice.style.display = 'none'; }, 4000);
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            if (currentView === 'login') {
+                showNotification('✨ Success: Logging into Student Dashboard system...');
+            } else if (currentView === 'signup') {
+                showNotification('🎉 Success: Student account generated completely!');
+                showLogin();
+            } else if (currentView === 'forgot') {
+                showNotification('📩 Success: Security resetting link dispatched to email.');
+                showLogin();
+            }
+        }
+
+        function showSignUp() {
+            currentView = 'signup';
+            mainTitle.innerText = "Join the System";
+            subTitle.innerText = "Set up your student profile to synchronize with the AI core tools.";
+            btnText.innerText = "Register Account";
+            btnIcon.className = "fa-solid fa-user-plus";
+            optionsRow.style.display = 'none';
+            
+            dynamicInputs.innerHTML = `
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user input-icon"></i>
+                        <input type="text" id="fullName" placeholder="Benedict Kimuyu" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="student@university.ac.ke" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="Create strong password" required>
+                    </div>
+                </div>
+            `;
+            footerContainer.innerHTML = `<p>Already registered? <a onclick="showLogin()">Sign In here</a></p>`;
+        }
+
+        function showForgotPassword() {
+            currentView = 'forgot';
+            mainTitle.innerText = "Reset Password";
+            subTitle.innerText = "Provide your university address details to fetch your workspace securely.";
+            btnText.innerText = "Send Verification Link";
+            btnIcon.className = "fa-solid fa-paper-plane";
+            optionsRow.style.display = 'none';
+
+            dynamicInputs.innerHTML = `
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="student@university.ac.ke" required>
+                    </div>
+                </div>
+            `;
+            footerContainer.innerHTML = `<p>Remembered credentials? <a onclick="showLogin()">Return to Login</a></p>`;
+        }
+
+        function showLogin() {
+            currentView = 'login';
+            mainTitle.innerText = "Welcome Back!";
+            subTitle.innerText = "Log in to access your AI-Based Student Study System.";
+            btnText.innerText = "Sign In";
+            btnIcon.className = "fa-solid fa-arrow-right";
+            optionsRow.style.display = 'flex';
+
+            dynamicInputs.innerHTML = `
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="student@university.ac.ke" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+            `;
+            footerContainer.innerHTML = `<p>New to the AI Assistant? <a onclick="showSignUp()">Create an account</a></p>`;
+        }
+    </script>
+</body>
+</html>
